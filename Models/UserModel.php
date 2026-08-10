@@ -9,8 +9,11 @@
 
         }
 
-        public function login(){
-            
+        public function getByUsername($username){
+            $query = "SELECT * FROM user WHERE username = '$username'";
+            $result = $this->conn->query($query);
+            $user = $result->fetch_assoc();
+            return $user;
         }
     }
 

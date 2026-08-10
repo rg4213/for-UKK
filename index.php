@@ -4,6 +4,8 @@
         exit();
     }
  include 'components/header.php'; 
+ include 'Controllers/Auth.php';
+ $auth = new Auth();
 
 ?>
 
@@ -20,7 +22,7 @@
             } elseif($_GET['page'] == 'datapeminjam') {
                 include 'pages/datapeminjam.php';
             } elseif($_GET['page'] == 'proseslogin'){
-               echo $_POST['password'];
+               $user = $auth->login($_POST['username'], $_POST['password']);
             }
             
             else {
