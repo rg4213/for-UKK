@@ -2,7 +2,7 @@
     $host = 'localhost';
     $user = 'root';
     $password = '';
-    $database = 'latihan';
+    $database = 'database_sarpras';
 
 $conn= new mysqli($host, $user, $password, $database);
 

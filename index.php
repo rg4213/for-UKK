@@ -1,4 +1,5 @@
 <?php
+session_start();
     if(!isset($_GET['page'])){
         header('Location: index.php?page=login');
         exit();
@@ -22,8 +23,12 @@
             } elseif($_GET['page'] == 'datapeminjam') {
                 include 'pages/datapeminjam.php';
             } elseif($_GET['page'] == 'proseslogin'){
-               $user = $auth->login($_POST['username'], $_POST['password']);
+               $auth->login($_POST);
             }
+   
+
+
+
             
             else {
                 include 'pages/dashboard.php';
